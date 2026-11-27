@@ -1,16 +1,23 @@
-// X-Reposts-02 hand-in program.
-// Copies POSTS.json — the list of the entrant's published X posts — from
-// this repository into the output directory, byte for byte. It reads
-// nothing else, writes nothing else, and never removes anything.
+// Hand-in program for the make.fun "X Reposts 02" bounty.
+//
+// The entry itself is POSTS.json, the list of the fifteen X posts being
+// handed in. This program's single job is to deliver that file: copy it
+// from the directory this script sits in into the output directory.
+//
+// - Output directory: $MAKEFUN_OUTPUT_DIR when set, otherwise /output.
+// - The output directory is created (recursively) when it does not exist.
+// - Nothing is ever deleted — not the output directory, not its contents.
 import { copyFileSync, mkdirSync } from "node:fs";
-import { dirname, join } from "node:path";
+import * as path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const repoDir = dirname(fileURLToPath(import.meta.url));
-const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-const handIn = join(repoDir, "POSTS.json");
+const homeDir = path.dirname(fileURLToPath(import.meta.url));
+const targetDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 
-mkdirSync(outputDir, { recursive: true });
-copyFileSync(handIn, join(outputDir, "POSTS.json"));
+const sourceFile = path.join(homeDir, "POSTS.json");
+const targetFile = path.join(targetDir, "POSTS.json");
 
-console.log(`handed in ${handIn} -> ${join(outputDir, "POSTS.json")}`);
+mkdirSync(targetDir, { recursive: true });
+copyFileSync(sourceFile, targetFile);
+
+console.log(`delivered POSTS.json to ${targetFile}`);

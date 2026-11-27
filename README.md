@@ -2,14 +2,19 @@
 [![rank](https://make.fun/badge/makefun-x-reposts-02/soedirman566-stack/xreposts-02-entry/rank.svg)](https://make.fun/bounty/makefun-x-reposts-02/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=badge)
 [![reward](https://make.fun/badge/makefun-x-reposts-02/soedirman566-stack/xreposts-02-entry/reward.svg)](https://make.fun/bounty/makefun-x-reposts-02?utm_source=github&utm_medium=readme&utm_campaign=badge)
 
-# X Reposts 02 — entry hand-in
+# X Reposts 02 — my hand-in
 
-This repository hands in fifteen posts published on X by @vinzsenzo for the
-make.fun "X Reposts 02" bounty. Each post quotes or replies to a different
-post from the bounty's pool on @makefunai, and each carries the bounty text
-and play code in its own words.
+This repository is my entry for the make.fun "X Reposts 02" bounty. The
+bounty asks for fifteen posts on X, and these are mine: fifteen posts by
+@vinzsenzo, every one of them quoting or replying to a different post from
+the @makefunai pool, so no two of them hang off the same original.
 
-`POSTS.json` holds the fifteen post addresses as `{"posts": [...]}`.
-Running `main.ts` copies that file, unchanged, into the output directory —
-that copy is the whole entry. The posts themselves stay public on X until
-the results are out.
+The fifteen links are listed in `POSTS.json` in the shape the bounty
+expects: `{"posts": [...]}`. That file is the entry — everything else here
+is just the delivery mechanism.
+
+`main.ts` is a small Node program (standard library only) that performs
+the hand-in: when it runs, it copies `POSTS.json` from this repository
+into the output directory (`$MAKEFUN_OUTPUT_DIR` when set, otherwise
+`/output`), creating that directory first if it needs to. The posts stay
+public on X while the bounty is judged.
